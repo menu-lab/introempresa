@@ -1,1 +1,322 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imaginativos — Botonera de Trabajos</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-2: #202530;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --border: #2c3240;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 60px;
+    }
+    .app { max-width: 640px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.3px; }
+    .sub { color: var(--muted); font-size: 0.82rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .kpi span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .kpi strong { font-size: 1rem; color: var(--accent-2); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 64px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #06131c; flex: 1; }
+    .btn-green { background: var(--accent-2); color: #05180c; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-del { background: transparent; color: var(--danger); padding: 4px 8px; font-size: 0.8rem; }
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .neto { font-weight: 700; color: var(--accent-2); margin-top: 6px; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-2);
+      color: #05180c;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Imaginativos</h1>
+        <div class="sub">Botonera rápida de trabajos, tiempos y gastos</div>
+      </div>
+      <button class="btn-green" onclick="copiarReporte()">Copiar reporte</button>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi"><span>Cobrado</span><strong id="kpiCobrado">$0</strong></div>
+      <div class="kpi"><span>Gastos</span><strong id="kpiGastos" style="color:#f59e0b">$0</strong></div>
+      <div class="kpi"><span>Líquido</span><strong id="kpiLiquido">$0</strong></div>
+    </div>
+
+    <div class="card">
+      <h2>Nuevo registro</h2>
+      <form id="formTrabajo">
+        <div class="grid-2">
+          <div>
+            <label>Cliente / Alianza</label>
+            <input type="text" id="cliente" placeholder="Ej. Rasic / INACAP" required />
+          </div>
+          <div>
+            <label>Tipo de trabajo</label>
+            <select id="tipo">
+              <option value="Láminas / Vidrios">Láminas / Vidrios</option>
+              <option value="Señalética / Volumetría">Señalética / Volumetría</option>
+              <option value="Menú QR / Web">Menú QR / Web</option>
+              <option value="Impresión / Gráfica">Impresión / Gráfica</option>
+              <option value="3D / Soporte / Otro">3D / Soporte / Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>Tiempo (días u horas)</label>
+            <input type="text" id="tiempo" placeholder="Ej. 1 día / 6 hrs" required />
+          </div>
+          <div>
+            <label>Monto cobrado ($)</label>
+            <input type="number" id="cobrado" placeholder="485000" min="0" step="100" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>Materiales / Insumos ($)</label>
+            <input type="number" id="materiales" placeholder="185000" min="0" step="100" value="0" />
+          </div>
+          <div>
+            <label>Ayudantes / Traslado ($)</label>
+            <input type="number" id="ayudantes" placeholder="100000" min="0" step="100" value="0" />
+          </div>
+        </div>
+
+        <label>Detalle / Notas</label>
+        <textarea id="notas" placeholder="Ej. 28 paños (36 m²), 1 rollo 1,52x30m, horario libre"></textarea>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Guardar en Imaginativos</button>
+          <button type="button" class="btn-ghost" onclick="exportarJSON()">Respaldar JSON</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Historial guardado</h2>
+      <div id="listaTrabajos"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Listo</div>
+
+  <script>
+    const STORAGE_KEY = "imaginativos_trabajos_v1";
+
+    function cargarDatos() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarDatos(lista) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    function mostrarToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => (t.style.display = "none"), 2200);
+    }
+
+    function fmt(n) {
+      return "$" + Number(n || 0).toLocaleString("es-CL");
+    }
+
+    function render() {
+      const lista = cargarDatos();
+      let cobrado = 0, gastos = 0;
+
+      lista.forEach((item) => {
+        cobrado += Number(item.cobrado || 0);
+        gastos += Number(item.materiales || 0) + Number(item.ayudantes || 0);
+      });
+
+      document.getElementById("kpiCobrado").textContent = fmt(cobrado);
+      document.getElementById("kpiGastos").textContent = fmt(gastos);
+      document.getElementById("kpiLiquido").textContent = fmt(cobrado - gastos);
+
+      const cont = document.getElementById("listaTrabajos");
+      if (!lista.length) {
+        cont.innerHTML = '<div class="sub">Aún no hay trabajos guardados. Agrega el primero arriba.</div>';
+        return;
+      }
+
+      cont.innerHTML = lista
+        .map((t, idx) => {
+          const gastoItem = Number(t.materiales || 0) + Number(t.ayudantes || 0);
+          const liquidoItem = Number(t.cobrado || 0) - gastoItem;
+          return `
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <strong>${t.cliente}</strong>
+                  <div class="badge">${t.tipo} · ${t.tiempo}</div>
+                </div>
+                <button class="btn-del" onclick="eliminar(${idx})">Borrar</button>
+              </div>
+              <div class="meta">Cobrado: ${fmt(t.cobrado)} | Gastos: ${fmt(gastoItem)} (Mat: ${fmt(t.materiales)} / Apoyo: ${fmt(t.ayudantes)})</div>
+              ${t.notas ? `<div class="meta">${t.notas}</div>` : ""}
+              <div class="neto">Líquido estimado: ${fmt(liquidoItem)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("formTrabajo").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nuevo = {
+        fecha: new Date().toISOString().slice(0, 10),
+        cliente: document.getElementById("cliente").value.trim(),
+        tipo: document.getElementById("tipo").value,
+        tiempo: document.getElementById("tiempo").value.trim(),
+        cobrado: Number(document.getElementById("cobrado").value || 0),
+        materiales: Number(document.getElementById("materiales").value || 0),
+        ayudantes: Number(document.getElementById("ayudantes").value || 0),
+        notas: document.getElementById("notas").value.trim(),
+      };
+      const lista = cargarDatos();
+      lista.unshift(nuevo);
+      guardarDatos(lista);
+      e.target.reset();
+      document.getElementById("materiales").value = 0;
+      document.getElementById("ayudantes").value = 0;
+      render();
+      mostrarToast("Guardado en Imaginativos");
+    });
+
+    function eliminar(idx) {
+      const lista = cargarDatos();
+      lista.splice(idx, 1);
+      guardarDatos(lista);
+      render();
+      mostrarToast("Registro eliminado");
+    }
+
+    function copiarReporte() {
+      const lista = cargarDatos();
+      if (!lista.length) return mostrarToast("No hay datos para copiar");
+      const texto = lista
+        .map((t, i) => {
+          const gastos = Number(t.materiales || 0) + Number(t.ayudantes || 0);
+          const liquido = Number(t.cobrado || 0) - gastos;
+          return `${i + 1}. [${t.fecha}] ${t.cliente} (${t.tipo} | ${t.tiempo}) — Cobrado: ${fmt(t.cobrado)}, Gastos: ${fmt(gastos)}, Líquido: ${fmt(liquido)}${t.notas ? " | " + t.notas : ""}`;
+        })
+        .join("\n");
+      navigator.clipboard.writeText("REPORTE IMAGINATIVOS:\n" + texto);
+      mostrarToast("Reporte copiado para pegar aquí");
+    }
+
+    function exportarJSON() {
+      const data = localStorage.getItem(STORAGE_KEY) || "[]";
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "imaginativos-respaldo.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast("JSON descargado");
+    }
+
+    render();
+  </script>
+</body>
+</html>
