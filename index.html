@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Intro Empresa — Botonera de Trabajos</title>
+  <title>Intro Empresa — Nube e Informes</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -13,29 +13,20 @@
       --muted: #9aa3b2;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --warn: #f59e0b;
       --danger: #ef4444;
       --border: #2c3240;
     }
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       padding: 14px;
-      padding-bottom: 72px;
+      padding-bottom: 76px;
     }
-    .app {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto;
-    }
+    .app { width: 100%; max-width: 680px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
@@ -44,15 +35,8 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    h1 {
-      margin: 0;
-      font-size: 1.3rem;
-      letter-spacing: 0.2px;
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
+    h1 { margin: 0; font-size: 1.3rem; }
+    .sub { color: var(--muted); font-size: 0.82rem; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -66,21 +50,8 @@
       padding: 10px;
       min-width: 0;
     }
-    .kpi span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .kpi strong {
-      display: block;
-      font-size: 0.95rem;
-      color: var(--accent-2);
-      margin-top: 2px;
-      word-break: break-word;
-    }
+    .kpi span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .kpi strong { display: block; font-size: 0.98rem; color: var(--accent-2); margin-top: 2px; word-break: break-word; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -88,24 +59,10 @@
       padding: 14px;
       margin-bottom: 14px;
     }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .grid-2 > div {
-      min-width: 0;
-    }
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 > div { min-width: 0; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
       width: 100%;
       min-width: 0;
@@ -117,46 +74,21 @@
       font-size: 1rem;
       margin-bottom: 10px;
     }
-    textarea {
-      min-height: 68px;
-      resize: vertical;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    textarea { min-height: 66px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
       border: 0;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       min-height: 44px;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #06131c;
-      flex: 1 1 180px;
-    }
-    .btn-green {
-      background: var(--accent-2);
-      color: #05180c;
-    }
-    .btn-ghost {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      flex: 1 1 120px;
-    }
-    .btn-del {
-      background: transparent;
-      color: var(--danger);
-      padding: 6px 8px;
-      min-height: unset;
-      font-size: 0.82rem;
-    }
+    .btn-primary { background: var(--accent); color: #06131c; flex: 1 1 180px; }
+    .btn-green { background: var(--accent-2); color: #05180c; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); flex: 1 1 120px; }
+    .btn-del { background: transparent; color: var(--danger); padding: 6px 8px; min-height: unset; font-size: 0.82rem; }
     .item {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -164,12 +96,7 @@
       padding: 12px;
       margin-bottom: 10px;
     }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -178,19 +105,13 @@
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
       margin-top: 5px;
+      margin-right: 4px;
     }
-    .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.35;
-    }
-    .neto {
-      font-weight: 700;
-      color: var(--accent-2);
-      margin-top: 6px;
-      font-size: 0.92rem;
-    }
+    .estado-pendiente { background: rgba(245, 158, 11, 0.18); color: var(--warn); }
+    .estado-proceso { background: rgba(56, 189, 248, 0.18); color: var(--accent); }
+    .estado-hecho { background: rgba(34, 197, 94, 0.18); color: var(--accent-2); }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+    .neto { font-weight: 700; color: var(--accent-2); margin-top: 6px; font-size: 0.92rem; }
     .toast {
       position: fixed;
       bottom: 16px;
@@ -208,42 +129,15 @@
       text-align: center;
     }
     @media (max-width: 480px) {
-      body {
-        padding: 10px;
-        padding-bottom: 76px;
-      }
-      header {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      header .btn-green {
-        width: 100%;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-      .kpi {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 9px 12px;
-      }
-      .kpi strong {
-        margin-top: 0;
-        font-size: 1rem;
-      }
-      .grid-2 {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-      .btn-row {
-        flex-direction: column;
-      }
-      .btn-primary, .btn-ghost {
-        width: 100%;
-        flex: none;
-      }
+      body { padding: 10px; padding-bottom: 76px; }
+      header { flex-direction: column; align-items: stretch; }
+      header .btn-row { width: 100%; }
+      .kpi-grid { grid-template-columns: 1fr; gap: 6px; }
+      .kpi { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; }
+      .kpi strong { margin-top: 0; }
+      .grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .btn-row { flex-direction: column; }
+      .btn-primary, .btn-ghost, .btn-green { width: 100%; flex: none; }
     }
   </style>
 </head>
@@ -252,10 +146,38 @@
     <header>
       <div>
         <h1>Intro Empresa</h1>
-        <div class="sub">Botonera rápida de trabajos, tiempos y gastos</div>
+        <div class="sub" id="estadoSync">Conectando con la nube...</div>
       </div>
-      <button class="btn-green" onclick="copiarReporte()">Copiar reporte</button>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="sincronizarNube()">Actualizar nube</button>
+        <button class="btn-green" onclick="copiarInforme()">Copiar informe</button>
+      </div>
     </header>
+
+    <div class="card">
+      <h2>Período del informe</h2>
+      <div class="grid-2" style="margin-bottom:0">
+        <div>
+          <label>Rango de tiempo</label>
+          <select id="filtroPeriodo" onchange="render()">
+            <option value="todo">Todo el historial</option>
+            <option value="mes">Mes actual</option>
+            <option value="trimestre">Últimos 3 meses (trimestre)</option>
+            <option value="anio">Año actual</option>
+          </select>
+        </div>
+        <div>
+          <label>Estado del trabajo</label>
+          <select id="filtroEstado" onchange="render()">
+            <option value="todos">Todos los estados</option>
+            <option value="Hecho">Hecho</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Pendiente">Pendiente / Por hacer</option>
+          </select>
+        </div>
+      </div>
+      <div class="sub" id="resumenAvance">0 hechos · 0 en proceso · 0 pendientes</div>
+    </div>
 
     <div class="kpi-grid">
       <div class="kpi"><span>Cobrado</span><strong id="kpiCobrado">$0</strong></div>
@@ -266,6 +188,21 @@
     <div class="card">
       <h2>Nuevo registro</h2>
       <form id="formTrabajo">
+        <div class="grid-2">
+          <div>
+            <label>Fecha</label>
+            <input type="date" id="fecha" required />
+          </div>
+          <div>
+            <label>Estado</label>
+            <select id="estado">
+              <option value="Hecho">Hecho</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Pendiente">Pendiente / Por hacer</option>
+            </select>
+          </div>
+        </div>
+
         <div class="grid-2">
           <div>
             <label>Cliente / Alianza</label>
@@ -305,7 +242,7 @@
           </div>
         </div>
 
-        <label>Detalle / Notas</label>
+        <label>Detalle / Qué falta / Notas</label>
         <textarea id="notas" placeholder="Ej. 28 paños (36 m²), 1 rollo 1,52x30m, horario libre"></textarea>
 
         <div class="btn-row">
@@ -318,7 +255,7 @@
     </div>
 
     <div class="card">
-      <h2>Historial guardado</h2>
+      <h2>Historial e informe</h2>
       <div id="listaTrabajos"></div>
     </div>
   </div>
@@ -326,9 +263,21 @@
   <div class="toast" id="toast">Listo</div>
 
   <script>
-    const STORAGE_KEY = "imaginativos_trabajos_v1";
+    const SUPABASE_URL = "https://vlitrovtdqsvvinxtswl.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_mIzIfb9d4cc8yufkH_F20g_EV2uTJ7X";
 
-    function cargarDatos() {
+    const STORAGE_KEY = "intro_empresa_trabajos_v2";
+    document.getElementById("fecha").value = new Date().toISOString().slice(0, 10);
+
+    function nubeActiva() {
+      return Boolean(
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
+        !SUPABASE_ANON_KEY.includes("PEGA_AQUI")
+      );
+    }
+
+    function cargarLocal() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
       } catch {
@@ -336,7 +285,7 @@
       }
     }
 
-    function guardarDatos(lista) {
+    function guardarLocal(lista) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
     }
 
@@ -351,8 +300,72 @@
       return "$" + Number(n || 0).toLocaleString("es-CL");
     }
 
+    async function apiSupabase(path, method = "GET", body = null) {
+      const headers = {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json"
+      };
+      if (method === "POST") headers["Prefer"] = "return=representation";
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : null
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return method === "DELETE" ? null : res.json();
+    }
+
+    async function sincronizarNube() {
+      const el = document.getElementById("estadoSync");
+      if (!nubeActiva()) {
+        el.textContent = "Falta pegar tu clave publishable en el código";
+        render();
+        return;
+      }
+      try {
+        el.textContent = "Sincronizando con la nube...";
+        const rows = await apiSupabase("trabajos?select=*&order=fecha.desc,created_at.desc");
+        guardarLocal(rows);
+        el.textContent = "Conectado a Supabase · Sincronizado en la nube";
+        render();
+        mostrarToast("Nube actualizada");
+      } catch {
+        el.textContent = "Sin conexión a nube · Mostrando copia local";
+        render();
+      }
+    }
+
+    function dentroDePeriodo(fechaStr, periodo) {
+      if (periodo === "todo") return true;
+      const d = new Date(fechaStr + "T12:00:00");
+      const hoy = new Date();
+      if (periodo === "mes") {
+        return d.getFullYear() === hoy.getFullYear() && d.getMonth() === hoy.getMonth();
+      }
+      if (periodo === "anio") {
+        return d.getFullYear() === hoy.getFullYear();
+      }
+      if (periodo === "trimestre") {
+        const limite = new Date(hoy.getFullYear(), hoy.getMonth() - 2, 1);
+        return d >= limite;
+      }
+      return true;
+    }
+
+    function obtenerFiltrados() {
+      const periodo = document.getElementById("filtroPeriodo").value;
+      const estado = document.getElementById("filtroEstado").value;
+      return cargarLocal().filter((t) => {
+        const okPeriodo = dentroDePeriodo(t.fecha || new Date().toISOString().slice(0, 10), periodo);
+        const okEstado = estado === "todos" || (t.estado || "Hecho") === estado;
+        return okPeriodo && okEstado;
+      });
+    }
+
     function render() {
-      const lista = cargarDatos();
+      const todos = cargarLocal();
+      const lista = obtenerFiltrados();
       let cobrado = 0, gastos = 0;
 
       lista.forEach((item) => {
@@ -360,28 +373,41 @@
         gastos += Number(item.materiales || 0) + Number(item.ayudantes || 0);
       });
 
+      const hechos = lista.filter((x) => (x.estado || "Hecho") === "Hecho").length;
+      const enProceso = lista.filter((x) => x.estado === "En proceso").length;
+      const pendientes = lista.filter((x) => x.estado === "Pendiente").length;
+
+      document.getElementById("resumenAvance").textContent =
+        `${hechos} hechos · ${enProceso} en proceso · ${pendientes} pendientes (Total registros base: ${todos.length})`;
+
       document.getElementById("kpiCobrado").textContent = fmt(cobrado);
       document.getElementById("kpiGastos").textContent = fmt(gastos);
       document.getElementById("kpiLiquido").textContent = fmt(cobrado - gastos);
 
       const cont = document.getElementById("listaTrabajos");
       if (!lista.length) {
-        cont.innerHTML = '<div class="sub">Aún no hay trabajos guardados. Agrega el primero arriba.</div>';
+        cont.innerHTML = '<div class="sub">No hay registros para este filtro.</div>';
         return;
       }
 
       cont.innerHTML = lista
-        .map((t, idx) => {
+        .map((t) => {
           const gastoItem = Number(t.materiales || 0) + Number(t.ayudantes || 0);
           const liquidoItem = Number(t.cobrado || 0) - gastoItem;
+          const est = t.estado || "Hecho";
+          const claseEst = est === "Pendiente" ? "estado-pendiente" : est === "En proceso" ? "estado-proceso" : "estado-hecho";
+          const idRef = t.id || t._localId;
           return `
             <div class="item">
               <div class="item-top">
                 <div>
-                  <strong>${t.cliente}</strong>
-                  <div class="badge">${t.tipo} · ${t.tiempo}</div>
+                  <strong>${t.cliente}</strong> <span class="sub">(${t.fecha || ""})</span>
+                  <div>
+                    <span class="badge">${t.tipo} · ${t.tiempo}</span>
+                    <span class="badge ${claseEst}">${est}</span>
+                  </div>
                 </div>
-                <button class="btn-del" onclick="eliminar(${idx})">Borrar</button>
+                <button class="btn-del" onclick="eliminar('${idRef}')">Borrar</button>
               </div>
               <div class="meta">Cobrado: ${fmt(t.cobrado)} | Gastos: ${fmt(gastoItem)} (Mat: ${fmt(t.materiales)} / Apoyo: ${fmt(t.ayudantes)})</div>
               ${t.notas ? `<div class="meta">${t.notas}</div>` : ""}
@@ -392,48 +418,75 @@
         .join("");
     }
 
-    document.getElementById("formTrabajo").addEventListener("submit", (e) => {
+    document.getElementById("formTrabajo").addEventListener("submit", async (e) => {
       e.preventDefault();
       const nuevo = {
-        fecha: new Date().toISOString().slice(0, 10),
+        _localId: "loc_" + Date.now(),
+        fecha: document.getElementById("fecha").value,
+        estado: document.getElementById("estado").value,
         cliente: document.getElementById("cliente").value.trim(),
         tipo: document.getElementById("tipo").value,
         tiempo: document.getElementById("tiempo").value.trim(),
         cobrado: Number(document.getElementById("cobrado").value || 0),
         materiales: Number(document.getElementById("materiales").value || 0),
         ayudantes: Number(document.getElementById("ayudantes").value || 0),
-        notas: document.getElementById("notas").value.trim(),
+        notas: document.getElementById("notas").value.trim()
       };
-      const lista = cargarDatos();
+
+      const lista = cargarLocal();
       lista.unshift(nuevo);
-      guardarDatos(lista);
-      e.target.reset();
-      document.getElementById("materiales").value = 0;
-      document.getElementById("ayudantes").value = 0;
+      guardarLocal(lista);
       render();
-      mostrarToast("Guardado en Intro Empresa");
+
+      if (nubeActiva()) {
+        try {
+          const payload = { ...nuevo };
+          delete payload._localId;
+          const [creado] = await apiSupabase("trabajos", "POST", payload);
+          const actualizada = cargarLocal().map((x) => (x._localId === nuevo._localId ? creado : x));
+          guardarLocal(actualizada);
+          render();
+          mostrarToast("Guardado en la nube");
+          return;
+        } catch {
+          mostrarToast("Guardado local (revisar conexión nube)");
+          return;
+        }
+      }
+      mostrarToast("Guardado local");
     });
 
-    function eliminar(idx) {
-      const lista = cargarDatos();
-      lista.splice(idx, 1);
-      guardarDatos(lista);
+    async function eliminar(idRef) {
+      const lista = cargarLocal().filter((x) => (x.id || x._localId) !== idRef);
+      guardarLocal(lista);
       render();
+      if (nubeActiva() && !String(idRef).startsWith("loc_")) {
+        try {
+          await apiSupabase(`trabajos?id=eq.${encodeURIComponent(idRef)}`, "DELETE");
+        } catch {}
+      }
       mostrarToast("Registro eliminado");
     }
 
-    function copiarReporte() {
-      const lista = cargarDatos();
-      if (!lista.length) return mostrarToast("No hay datos para copiar");
-      const texto = lista
-        .map((t, i) => {
-          const gastos = Number(t.materiales || 0) + Number(t.ayudantes || 0);
-          const liquido = Number(t.cobrado || 0) - gastos;
-          return `${i + 1}. [${t.fecha}] ${t.cliente} (${t.tipo} | ${t.tiempo}) — Cobrado: ${fmt(t.cobrado)}, Gastos: ${fmt(gastos)}, Líquido: ${fmt(liquido)}${t.notas ? " | " + t.notas : ""}`;
-        })
-        .join("\n");
-      navigator.clipboard.writeText("REPORTE INTRO EMPRESA:\n" + texto);
-      mostrarToast("Reporte copiado para pegar aquí");
+    function copiarInforme() {
+      const lista = obtenerFiltrados();
+      if (!lista.length) return mostrarToast("No hay datos en el filtro actual");
+      const periodoTxt = document.getElementById("filtroPeriodo").selectedOptions[0].text;
+      let cobrado = 0, gastos = 0;
+      const lineas = lista.map((t, i) => {
+        const g = Number(t.materiales || 0) + Number(t.ayudantes || 0);
+        const l = Number(t.cobrado || 0) - g;
+        cobrado += Number(t.cobrado || 0);
+        gastos += g;
+        return `${i + 1}. [${t.fecha}] [${t.estado || "Hecho"}] ${t.cliente} (${t.tipo} | ${t.tiempo}) — Cobrado: ${fmt(t.cobrado)}, Gastos: ${fmt(g)}, Líquido: ${fmt(l)}${t.notas ? " | " + t.notas : ""}`;
+      });
+      const informe =
+        `INFORME INTRO EMPRESA (${periodoTxt}):\n` +
+        `Totales: Cobrado ${fmt(cobrado)} | Gastos ${fmt(gastos)} | Líquido ${fmt(cobrado - gastos)}\n` +
+        `Detalle:\n` +
+        lineas.join("\n");
+      navigator.clipboard.writeText(informe);
+      mostrarToast("Informe copiado para pegar aquí");
     }
 
     function exportarJSON() {
@@ -455,10 +508,10 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) return mostrarToast("Archivo JSON no válido");
-          guardarDatos(parsed);
+          if (!Array.isArray(parsed)) return mostrarToast("JSON no válido");
+          guardarLocal(parsed);
           render();
-          mostrarToast("Respaldo restaurado");
+          mostrarToast("JSON restaurado");
         } catch {
           mostrarToast("Error al leer el JSON");
         }
@@ -468,6 +521,7 @@
     }
 
     render();
+    sincronizarNube();
   </script>
 </body>
 </html>
